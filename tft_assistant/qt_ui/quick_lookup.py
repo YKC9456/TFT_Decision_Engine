@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (
     QScrollArea, QSizePolicy, QSplitter, QVBoxLayout, QWidget,
 )
 from .localized import QLabel, QLineEdit, QPushButton
+from ..i18n import ui_text
 
 from ..board_directions import recommend_directions
 from ..comp_library import CompLibrary, core_gear, secondary_gear
@@ -1319,7 +1320,7 @@ class QtQuickLookupOverlay(QWidget):
     def __init__(self, catalog, **actions):
         super().__init__(None, Qt.WindowType.Window | Qt.WindowType.WindowStaysOnTopHint)
         self.setObjectName("QuickLookupOverlay")
-        self.setWindowTitle(f"{QUICK_LOOKUP_TITLE}  ·  {QUICK_LOOKUP_HOTKEY} / Esc 收起")
+        self.setWindowTitle(ui_text(f"{QUICK_LOOKUP_TITLE}  ·  {QUICK_LOOKUP_HOTKEY} / Esc 收起"))
         self.setWindowIcon(app_icon())
         self.setStyleSheet(f"QWidget#QuickLookupOverlay {{ background-color: {BG_HEX}; }}")
         screen = QApplication.primaryScreen()

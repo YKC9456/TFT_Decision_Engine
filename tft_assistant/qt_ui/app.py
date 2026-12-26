@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QProgressBar, QVBoxLayout, QWidget,
 )
 from .localized import QComboBox, QLabel, QMainWindow, QPushButton, refresh_all_qt_i18n
-from ..i18n import get_language, is_traditional, set_language
+from ..i18n import get_language, is_traditional, set_language, ui_text
 
 from .. import APP_VERSION, RELEASES_URL, capture, check_latest_release, diagnostics as debug
 from ..augment_pillar import augment_icon_directory, fetch_augment_icons
@@ -1808,7 +1808,7 @@ class QtApp(QMainWindow):
         catalog = self.ranking_catalog or self.catalog
         if not catalog or self.board_scan_busy:
             return
-        path, _ = QFileDialog.getOpenFileName(self, "选择游戏截图", "", "图片 (*.png *.jpg *.jpeg *.webp *.bmp)")
+        path, _ = QFileDialog.getOpenFileName(self, ui_text("选择游戏截图"), "", ui_text("图片 (*.png *.jpg *.jpeg *.webp *.bmp)"))
         if not path:
             return
         try:

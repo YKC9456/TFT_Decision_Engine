@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QScrollArea, QVBoxLayout, QWidget,
 )
 from .localized import QLabel, QPushButton
+from ..i18n import ui_text
 
 from .. import diagnostics as debug
 from ..overlay_model import DEFAULT_OVERLAY_PREFS, load_overlay_prefs, save_overlay_prefs
@@ -914,7 +915,7 @@ class QtAdviceOverlay(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WidgetAttribute.WA_AlwaysShowToolTips, True)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.setWindowTitle("云顶即时建议")
+        self.setWindowTitle(ui_text("云顶即时建议"))
 
         self.on_close = on_close
         self.on_lock_comp = on_lock_comp
@@ -2211,11 +2212,11 @@ class QtAdviceOverlay(QWidget):
             f"QMenu::item {{ padding: 4px 12px; border-radius: 4px; }}"
             f"QMenu::item:selected {{ background-color: #2E2A1E; color: {GOLD_BRIGHT_HEX}; }}"
         )
-        clear_act = menu.addAction("清除指定（改为自动识别场上棋子）")
+        clear_act = menu.addAction(ui_text("清除指定（改为自动识别场上棋子）"))
         clear_act.triggered.connect(lambda _=False: self.on_pick_worth_wait_unit(None))
         menu.addSeparator()
         for nm, uid in cands:
-            act = menu.addAction(nm)
+            act = menu.addAction(ui_text(nm))
             act.triggered.connect(lambda _=False, u=uid: self.on_pick_worth_wait_unit(u))
         menu.exec(QCursor.pos())
 

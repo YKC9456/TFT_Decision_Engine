@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QSlider, QVBoxLayout, QWidget,
 )
 from .localized import QDialog, QLabel, QPushButton
+from ..i18n import ui_text
 
 from .. import capture
 from ..calibration import (
@@ -313,7 +314,7 @@ class QtCalibrationDialog(QDialog):
         self.canvas.set_image(self._image)
 
     def _load_local_image(self):
-        path, _ = QFileDialog.getOpenFileName(self, "选择游戏截图", "", "图片 (*.png *.jpg *.jpeg *.bmp)")
+        path, _ = QFileDialog.getOpenFileName(self, ui_text("选择游戏截图"), "", ui_text("图片 (*.png *.jpg *.jpeg *.bmp)"))
         if not path:
             return
         try:

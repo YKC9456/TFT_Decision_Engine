@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QSlider, QTabWidget, QVBoxLayout, QWidget,
 )
 from .localized import QComboBox, QDialog, QLabel, QLineEdit, QPushButton
+from ..i18n import ui_text
 
 from .. import APP_VERSION, ISSUES_URL, RELEASES_URL, diagnostics as debug
 from ..comp_library import CompLibrary
@@ -257,7 +258,7 @@ class QtQuickAddAugmentDialog(QDialog):
             norm_nm = name.replace("丶", "").replace("灬", "").replace("犭王", "狂").casefold()
             if q and (q not in name.casefold()) and (q not in norm_nm) and (q not in aid.casefold()):
                 continue
-            item = QListWidgetItem(name)
+            item = QListWidgetItem(ui_text(name))
             item.setData(Qt.ItemDataRole.UserRole, aid)
             self.list_widget.addItem(item)
             count += 1
@@ -792,7 +793,7 @@ class QtSettingsDialog(QDialog):
         sl.addLayout(brow)
         dl.addWidget(scard)
         dl.addStretch(1)
-        self.tabs.addTab(data_tab, "悬浮窗 · 热键 · 赛季数据")
+        self.tabs.addTab(data_tab, ui_text("悬浮窗 · 热键 · 赛季数据"))
 
         # Tab 2: Granular Shop Highlight & Helper Toggle Switches
         toggles_tab = QWidget()
@@ -896,7 +897,7 @@ class QtSettingsDialog(QDialog):
         tl_outer.addLayout(tfoot)
 
         self._sync_toggle_dependencies()
-        self.tabs.addTab(toggles_tab, "商店高亮与提醒开关")
+        self.tabs.addTab(toggles_tab, ui_text("商店高亮与提醒开关"))
 
     def _sync_toggle_dependencies(self):
         hl_on = bool(self.pref_toggles["shop_highlight"].isChecked())
@@ -985,7 +986,7 @@ class QtSettingsDialog(QDialog):
             self.hk_hint.setText(str(err))
 
     def _load_pack(self):
-        path, _ = QFileDialog.getOpenFileName(self, "选择赛季数据包", str(DATA / "packs"), "数据包 (catalog.json)")
+        path, _ = QFileDialog.getOpenFileName(self, ui_text("选择赛季数据包"), str(DATA / "packs"), ui_text("数据包 (catalog.json)"))
         if path:
             try:
                 self.app_ref.set_catalog(self.app_ref.store.load(Path(path)))
@@ -1164,9 +1165,9 @@ class QtDiagnosticsDialog(QDialog):
         if not recorder:
             return
         name, _ = QFileDialog.getSaveFileName(
-            self, "保存调试包",
+            self, ui_text("保存调试包"),
             str(DATA / f"tft-debug-{datetime.now():%Y%m%d-%H%M%S}.zip"),
-            "调试包 (*.zip)",
+            ui_text("调试包 (*.zip)"),
         )
         if name:
             recorder.export(Path(name), self.app_ref.diagnostic_context(), include_images)
