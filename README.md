@@ -1,3 +1,9 @@
+> ## 台灣伺服器繁體中文版（TW）
+>
+> 呢個 fork 預設使用台服繁體中文同官方 zh_TW 譯名（英雄／裝備／特性／增幅裝置），開箱即繁中，唔使手動切換。安裝、運行、校準同風險說明見 [README_TW.md](README_TW.md)。原專案：[Nekodake/TFT_Decision_Engine](https://github.com/Nekodake/TFT_Decision_Engine)，MIT License。
+>
+> This fork defaults to Taiwan Traditional Chinese (zh_TW) with official Riot Data Dragon names for the TW server. See [README_TW.md](README_TW.md).
+
 <p align="center">
   <img src="tft_assistant/assets/logo.png" alt="TDE Logo" width="96" height="96" />
 </p>

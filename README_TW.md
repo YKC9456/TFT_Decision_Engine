@@ -2,7 +2,7 @@
 
 呢個係 [Nekodake/TFT_Decision_Engine](https://github.com/Nekodake/TFT_Decision_Engine)
 （commit `4a982e1`）嘅本地改版，目標係俾台灣伺服器《聯盟戰棋》（Teamfight Tactics）
-玩家開箱即用繁體中文同台服官方譯名。**呢個改版冇發布去任何地方，只係本地使用。**
+玩家開箱即用繁體中文同台服官方譯名。呢個 fork 以 MIT License 開源發布，保留原作者版權同授權聲明。
 
 ## 改咗咩
 
@@ -39,7 +39,7 @@ season 19 / patch 19.2 / Data Dragon 16.24.1），但預設語言係簡體中文
 
 需要 Windows 10 / 11（64 位）同 Python 3.10 或以上（建議 3.11–3.13）。
 
-1. 解壓呢個 zip 去任意資料夾（路徑最好唔好有中文，免得個別套件出問題）。
+1. 下載呢個 repo（Code → Download ZIP）解壓去任意資料夾（路徑最好唔好有中文，免得個別套件出問題），或者用 git clone。
 2. 雙擊 `install.cmd`：會建立 `.venv` 並安裝 `requirements.txt`
    （PySide6、RapidOCR、OpenCV、onnxruntime 等），需要網絡，第一次要等幾分鐘。
 3. 雙擊 `start.cmd` 啟動。第一次開啟應該已經係繁體中文介面。
